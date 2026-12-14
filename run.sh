@@ -7,8 +7,9 @@
 # application at http://127.0.0.1:8000, opening the browser automatically.
 #
 # Runs Python 3.11 through uvx with this checkout installed in editable mode.
-# Python edits are picked up on the next launch; package metadata is refreshed
-# on each launch. uv manages the Python environment and can download Python.
+# Python edits are picked up on the next launch; uv rebuilds the installation
+# when pyproject.toml changes. uv manages the Python environment and can
+# download Python.
 #
 # All paths are resolved relative to this script, regardless of the caller's
 # working directory. Stop the server with Ctrl+C.
@@ -73,7 +74,6 @@ uvx_arguments=(
     --python 3.11
     --from .
     --with-editable .
-    --refresh-package dymo-print-ui
 )
 
 if [[ "$dev" == true ]]; then

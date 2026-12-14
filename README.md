@@ -29,8 +29,8 @@ Python 3.11 is selected automatically (uv can download it if necessary).
 
 The script works from any working directory. It installs this checkout in
 **editable mode**, so Python source changes are picked up on the next launch
-instead of running a cached copy. It also refreshes the app installation on each
-launch so changes to `pyproject.toml` are picked up.
+instead of running a cached copy. uv reinstalls automatically when
+`pyproject.toml` changes, so dependency and entry-point changes are picked up too.
 
 For parameter documentation and examples, use `Get-Help .\run.ps1 -Full` or
 `./run.sh --help`. Both launchers behave identically.
@@ -43,7 +43,7 @@ From the repository root:
 git submodule update --init -- external/dymo-bluetooth
 npm --prefix frontend ci
 npm --prefix frontend run build
-uvx --python 3.11 --from . --with-editable . --refresh-package dymo-print-ui dymo-print-ui
+uvx --python 3.11 --from . --with-editable . dymo-print-ui
 ```
 
 Stop the server with Ctrl+C and rerun after backend changes. Rebuild the frontend
@@ -82,7 +82,7 @@ and automatic browser opening. Vite updates the UI as you edit and proxies
 `/api` to the backend. Without the launcher, the equivalent backend command is:
 
 ```powershell
-uvx --python 3.11 --from . --with-editable . --refresh-package dymo-print-ui uvicorn dymo_print_ui.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir src
+uvx --python 3.11 --from . --with-editable . uvicorn dymo_print_ui.app:app --host 127.0.0.1 --port 8000 --reload --reload-dir src
 ```
 
 ## Frontend assets and packaging
@@ -113,4 +113,4 @@ checkout. Simply adding a Git dependency without removing the injection would
 still let an existing submodule override the installed driver. This launcher
 keeps the existing driver setup rather than changing dependency management.
 
-See [CLAUDE.md](CLAUDE.md) for architecture and the driver gotchas.
+See [AGENTS.md](AGENTS.md) for architecture and the driver gotchas.
